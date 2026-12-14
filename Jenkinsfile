@@ -33,6 +33,8 @@ pipeline {
         N_REGISTROS = "${params.N_REGISTROS}"
         MONGODB_DB  = "${params.MONGODB_DB}"
         PYTHONUTF8  = '1'
+        // Jenkins corre como servicio del sistema: Jupyter no puede fijar permisos de Windows a esa cuenta
+        JUPYTER_ALLOW_INSECURE_WRITES = 'true'
     }
 
     stages {
