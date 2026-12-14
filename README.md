@@ -24,6 +24,20 @@ python -m venv myenv
 .\myenv\Scripts\python.exe main.py
 ```
 
+## 📈 Escalabilidad
+| Variable | Por defecto | Uso |
+|---|---|---|
+| `N_REGISTROS` | `100000` | Volumen a generar (los duplicados son el 3 %) |
+| `MONGODB_DB` | `SaludDigital_2026` | Base de destino (por ejemplo, una de pruebas) |
+| `MONGODB_URI` | `mongodb://localhost:27017` | Conexión local o a MongoDB Atlas |
+
+- `python main.py 3 4` ejecuta solo algunas fases; un notebook nuevo como `7_Modelo.ipynb` se detecta solo.
+- La carga en MongoDB va por lotes de 10 000 documentos y se puede repetir sin duplicar.
+- En Jenkins, cada fase es una etapa y las variables anteriores son parámetros de la ejecución.
+
+## 🔁 Integración continua (Jenkins)
+El `Jenkinsfile` crea o reutiliza el entorno virtual, instala `requirements.txt` y ejecuta las seis fases como etapas separadas. Funciona en agentes Windows y Linux, revisa GitHub cada 15 minutos y guarda los gráficos como artefactos de cada ejecución.
+
 ## 🧹 Reglas de limpieza
 - Se eliminan 3 000 registros duplicados.
 - `NA` y los vacíos se tratan como nulos.
